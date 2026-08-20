@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Graduation Stars</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <div class="stars"></div>
+      <div class="shooting"></div>
+      <div id="confetti"></div>
+      <button id="close">×</button>
+      <section class="screen active">
+        <div class="content">
+          <div class="cap-wrap cap-float" aria-hidden="true">
+            <svg class="cap" viewBox="0 0 120 90" role="img">
+              <defs>
+                <filter id="glow">
+                  <feGaussianBlur stdDeviation="3" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <path
+                class="cap-top"
+                filter="url(#glow)"
+                d="M60 8 108 34 60 60 12 34Z"
+              />
+
+              <path
+                class="cap-base"
+                filter="url(#glow)"
+                d="M28 44v20c18 16 46 16 64 0V44L60 60Z"
+              />
+
+              <path class="tassel-line" d="M101 36v25" />
+
+              <circle class="tassel-dot" cx="101" cy="64" r="4" />
+            </svg>
+          </div>
+          <small>SELAMAT & BANGGA UNTUK</small>
+          <h1>Radit Septiar<br />Isra Maulana</h1>
+          <p>S.Kom • 2026</p>
+          <button class="gold" data-next="1">✦ Buka Ucapan</button>
+        </div>
+      </section>
+      <section class="screen">
+        <div class="content">
+          <small>BEFORE WE CELEBRATE...</small>
+          <h2>A few things<br />worth remembering.</h2>
+          <p>Karena sebuah kelulusan bukan cuma tentang hari ini.</p>
+          <button data-next="2">Lihat arsipnya →</button>
+        </div>
+      </section>
+      <section class="screen">
+        <div class="content">
+          <small>MEMORY ARCHIVE</small>
+          <h2>MEMORY_001</h2>
+          <p>Klik fotonya.</p>
+          <div class="photos">
+            <button
+              class="photo a"
+              data-img="assets/images/M1.jpeg"
+              data-title="IMG_001"
+              data-text="Temen lomba waktu SMK aowkwokwk."
+            >
+              <img src="assets/images/M1.jpeg" /></button
+            ><button
+              class="photo b"
+              data-img="assets/images/M2.jpeg"
+              data-title="IMG_002"
+              data-text="Temen masuk prodi MIF."
+            >
+              <img src="assets/images/M2.jpeg" /></button
+            ><button
+              class="photo c"
+              data-img="assets/images/M3.jpeg"
+              data-title="IMG_003"
+              data-text="Temen Barudak Lingkaran"
+            >
+              <img src="assets/images/M3.jpeg" />
+            </button>
+          </div>
+          <button data-next="3">Next memory →</button>
+        </div>
+      </section>
+      <section class="screen">
+        <div class="content">
+          <small>THE JOURNEY</small>
+          <h2>Then → Now</h2>
+          <p>Dari “baru mulai” sampai “akhirnya selesai”.</p>
+          <div class="timeline">
+            <button
+              class="point on"
+              data-year="2022"
+              data-title="THE BEGINNING"
+              data-text="Semua cerita besar selalu dimulai dari sesuatu yang kelihatannya biasa."
+            >
+              1</button
+            ><button
+              class="point"
+              data-year="2024"
+              data-title="THE CHAOS"
+              data-text="Tugas, revisi, dan keputusan yang sebaiknya tidak dibahas di sini."
+            >
+              2</button
+            ><button
+              class="point"
+              data-year="2026"
+              data-title="THE GRADUATION"
+              data-text="And somehow... here we are."
+            >
+              3
+            </button>
+          </div>
+          <div class="timelineCard">
+            <b id="tTitle">THE BEGINNING</b>
+            <p id="tText">
+              Semua cerita besar selalu dimulai dari sesuatu yang kelihatannya
+              biasa.
+            </p>
+          </div>
+          <button data-next="4">Lanjut →</button>
+        </div>
+      </section>
+      <section class="screen">
+        <div class="content">
+          <small>BEHIND THE MASTERPIECE</small>
+          <h2>THE WORKS</h2>
+          <p>Things this human somehow managed to create.</p>
+          <div class="works">
+            <button
+              data-img="assets/images/work-01.svg"
+              data-title="FINAL_FINAL.psd"
+              data-text="Just a quick revision. Famous last words."
+            >
+              <img src="assets/images/work-01.svg" /><span
+                >FINAL_FINAL.psd</span
+              ></button
+            ><button
+              data-img="assets/images/work-02.svg"
+              data-title="REVISION_17"
+              data-text="At some point, it stopped being a revision and became a lifestyle."
+            >
+              <img src="assets/images/work-02.svg" /><span
+                >REVISION_17</span
+              ></button
+            ><button
+              data-img="assets/images/work-03.svg"
+              data-title="ACTUALLY_FINAL"
+              data-text="This one was actually final. Allegedly."
+            >
+              <img src="assets/images/work-03.svg" /><span>ACTUALLY_FINAL</span>
+            </button>
+          </div>
+          <button id="secret">psst... click me</button><br /><button
+            data-next="5"
+          >
+            One last thing →
+          </button>
+        </div>
+      </section>
+
+      <section class="screen">
+        <div class="content">
+          <div class="cap">◆</div>
+          <small>ENOUGH MEMORIES.</small>
+          <h2>It’s time to<br />celebrate!</h2>
+          <button class="gold" data-next="7">Lanjut ✦</button>
+        </div>
+      </section>
+      <section class="screen">
+        <div class="content">
+          <div class="bigstar">★</div>
+          <small>PROUD OF YOU</small>
+          <h2>Congratulations!</h2>
+          <p>A little celebration for a big achievement.</p>
+          <button data-next="7">Buka pesan terakhir →</button>
+        </div>
+      </section>
+      <section class="screen">
+        <div class="content">
+          <small>A LITTLE NOTE FOR YOU</small>
+          <h2>Radit</h2>
+          <p>S.Kom • 2026</p>
+          <article>
+            <b>Selamat atas kelulusanmu!</b>
+            <p>
+              Akhirnya satu chapter panjang berhasil kamu selesaikan. Semoga
+              setelah ini semakin banyak hal keren yang bisa kamu ciptakan,
+              semakin banyak karya yang bisa kamu banggakan, dan semakin jauh
+              langkah yang kamu ambil.
+            </p>
+            <hr />
+            <small>Dengan bangga,</small><strong>Sahabatmu ✦</strong>
+          </article>
+          <button id="restart">↻ Putar lagi</button>
+        </div>
+      </section>
+    </main>
+    <div class="modal" id="modal">
+      <div class="box">
+        <button id="modalClose">×</button><img id="mImg" /><small id="mLabel"
+          >ARCHIVE</small
+        >
+        <h3 id="mTitle"></h3>
+        <p id="mText"></p>
+      </div>
+    </div>
+    <script src="js/script.js"></script>
+  </body>
+</html>

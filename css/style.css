@@ -1,0 +1,863 @@
+:root {
+  --bg: #070622;
+  --mid: #17134c;
+  --gold: #ffc21a;
+  --light: #ffe57a;
+  --white: #fffdf2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  color: var(--white);
+  font-family: "DM Sans", sans-serif;
+}
+
+body {
+  overflow: hidden;
+}
+
+.app {
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 40%, #312b7a55, transparent 32%),
+    linear-gradient(180deg, #05051d, #17134c 55%, #09092d);
+}
+
+.app:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, #ffc21a0d, transparent 22%),
+    radial-gradient(circle at 80% 70%, #7362ff14, transparent 28%);
+  animation: ambient 9s ease-in-out infinite alternate;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 25px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(18px) scale(0.985);
+  transition: 0.7s cubic-bezier(0.22, 0.8, 0.25, 1);
+  z-index: 2;
+}
+
+.screen.active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.content {
+  width: min(850px, 94vw);
+  position: relative;
+}
+
+.content > small {
+  color: var(--light);
+  letter-spacing: 0.12em;
+  font-size: 11px;
+}
+
+.content h1,
+.content h2 {
+  font-family: "Playfair Display", serif;
+  color: var(--light);
+  margin: 8px 0;
+  line-height: 1;
+}
+
+.content h1 {
+  font-size: clamp(52px, 8vw, 90px);
+}
+
+.content h2 {
+  font-size: clamp(42px, 6vw, 72px);
+}
+
+.content > p {
+  color: #d7d2c5b8;
+  line-height: 1.7;
+  font-size: 13px;
+}
+
+.cap {
+  font-size: 55px;
+  color: var(--gold);
+  filter: drop-shadow(0 0 20px #ffc21a44);
+  animation: float 3.5s ease-in-out infinite;
+  margin-bottom: 8px;
+}
+
+.cap span {
+  font-size: 28px;
+}
+
+.gold,
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.gold,
+.content > button:not(#restart):not(#secret) {
+  border: 1px solid #ffc21a88;
+  border-radius: 999px;
+  padding: 12px 22px;
+  background: #ffc21a0d;
+  color: var(--light);
+  transition: 0.25s;
+}
+
+.gold {
+  background: linear-gradient(#ffd34a, #f4ad00) !important;
+  color: #332100 !important;
+  border: 0 !important;
+  font-weight: 700;
+  box-shadow: 0 10px 30px #ffb40033;
+}
+
+.gold:hover,
+.content > button:hover {
+  transform: translateY(-3px);
+}
+
+#close {
+  position: absolute;
+  right: 18px;
+  top: 12px;
+  z-index: 10;
+  background: none;
+  color: white;
+  border: 0;
+  font-size: 28px;
+  opacity: 0.55;
+  cursor: pointer;
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 8px white;
+  animation: twinkle var(--d) infinite alternate;
+}
+
+.shooting {
+  position: absolute;
+  inset: 0;
+}
+
+.shooter {
+  position: absolute;
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #fff);
+  transform: rotate(-12deg);
+  animation: shoot var(--d) linear infinite;
+}
+
+
+/* =========================================
+   MEMORY PHOTOS
+   ========================================= */
+
+.photos {
+  position: relative;
+  width: min(700px, 92vw);
+  height: 330px;
+  margin: 15px auto;
+}
+
+.photo {
+  position: absolute;
+  width: 240px;
+  padding: 9px 9px 28px;
+  background: #f5f1df;
+  border: 0;
+  box-shadow: 0 20px 45px #0007;
+  transition: 0.45s;
+  cursor: pointer;
+}
+
+.photo img {
+  width: 100%;
+  display: block;
+}
+
+
+/* Hover hanya untuk perangkat yang memiliki mouse */
+@media (hover: hover) and (pointer: fine) {
+  .photo:hover {
+    z-index: 10;
+    transform: translateY(-12px) rotate(0deg) scale(1.06);
+    box-shadow: 0 25px 55px #0009;
+  }
+}
+
+
+/* Touch device */
+@media (hover: none) and (pointer: coarse) {
+  .photo {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  .photo:active {
+    z-index: 10;
+    transform: scale(1.04);
+    box-shadow: 0 20px 45px #0009;
+  }
+}
+
+.a {
+  left: 5%;
+  top: 35px;
+  transform: rotate(-8deg);
+}
+
+.b {
+  left: 34%;
+  top: 0;
+  transform: rotate(4deg);
+  z-index: 2;
+}
+
+.c {
+  right: 5%;
+  top: 45px;
+  transform: rotate(8deg);
+}
+
+
+/* =========================================
+   TIMELINE
+   ========================================= */
+
+.timeline {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin: 28px auto 18px;
+}
+
+.point {
+  border: 0;
+  background: none;
+  color: #ffffff66;
+  padding: 10px 24px;
+  border-bottom: 1px solid #ffc21a55;
+  cursor: pointer;
+}
+
+.point.on {
+  color: var(--light);
+  border-color: var(--gold);
+}
+
+.timelineCard {
+  width: min(600px, 90vw);
+  margin: auto;
+  padding: 22px;
+  border: 1px solid #ffffff15;
+  background: #ffffff0a;
+  border-radius: 14px;
+}
+
+.timelineCard b {
+  color: var(--light);
+  font-family: "Playfair Display";
+  font-size: 22px;
+}
+
+.timelineCard p {
+  white-space: pre-line;
+}
+
+
+/* =========================================
+   WORKS
+   ========================================= */
+
+.works {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  width: min(700px, 92vw);
+  margin: 25px auto;
+}
+
+.works button {
+  padding: 0;
+  background: #ffffff08;
+  border: 1px solid #ffffff15;
+  border-radius: 10px;
+  overflow: hidden;
+  color: #fff;
+  text-align: left;
+  transition: 0.35s;
+}
+
+.works img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.works span {
+  display: block;
+  padding: 10px;
+  font-size: 10px;
+}
+
+.works button:hover {
+  transform: translateY(-7px);
+  border-color: #ffc21a66;
+}
+
+
+/* =========================================
+   FILES
+   ========================================= */
+
+.files {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: min(700px, 92vw);
+  margin: 24px auto 12px;
+}
+
+.files button {
+  min-height: 120px;
+  background: #ffc21a0a;
+  border: 1px solid #ffc21a33;
+  color: var(--light);
+  border-radius: 10px;
+  padding: 15px;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.files button:hover {
+  transform: translateY(-6px);
+  background: #ffc21a16;
+}
+
+
+/* =========================================
+   SECRET
+   ========================================= */
+
+.content #secret {
+  background: none;
+  border: 0;
+  color: #ffffff44;
+  font-size: 10px;
+}
+
+
+/* =========================================
+   CONGRATULATIONS
+   ========================================= */
+
+.bigstar {
+  font-size: 65px;
+  color: var(--gold);
+  animation: pop 1s both;
+}
+
+
+/* =========================================
+   LAST MESSAGE CARD
+   ========================================= */
+
+.content article {
+  width: min(440px, 90vw);
+  margin: 20px auto;
+  padding: 28px;
+  border: 1px solid #ffffff15;
+  border-radius: 14px;
+  background: #ffffff09;
+  box-shadow: 0 25px 70px #0005;
+}
+
+.content article > b {
+  font-family: "Playfair Display";
+  font-size: 21px;
+  color: var(--light);
+}
+
+.content article p {
+  color: #ffffffc4;
+  line-height: 1.75;
+  font-size: 13px;
+}
+
+.content article hr {
+  width: 50px;
+  border: 0;
+  border-top: 1px solid #ffc21a66;
+}
+
+.content article small {
+  display: block;
+  letter-spacing: 0;
+  color: #fff8;
+}
+
+.content article strong {
+  display: block;
+  color: var(--light);
+  font-family: "Playfair Display";
+  margin-top: 4px;
+}
+
+.content #restart {
+  background: none;
+  border: 0;
+  color: #ffffff66;
+  font-size: 11px;
+}
+
+
+/* =========================================
+   MODAL
+   ========================================= */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  background: #02020ecc;
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s;
+  padding: 20px;
+}
+
+.modal.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.box {
+  position: relative;
+  width: min(650px, 94vw);
+  background: #111039;
+  border: 1px solid #fff2;
+  border-radius: 15px;
+  overflow: hidden;
+  padding-bottom: 20px;
+}
+
+.box > img {
+  display: block;
+  width: 100%;
+  max-height: 55vh;
+  object-fit: cover;
+}
+
+.box h3,
+.box p,
+.box > small {
+  margin-left: 22px;
+  margin-right: 22px;
+}
+
+.box > small {
+  display: block;
+  margin-top: 18px;
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+}
+
+.box h3 {
+  color: var(--light);
+  font-family: "Playfair Display";
+  font-size: 28px;
+  margin-top: 7px;
+  margin-bottom: 7px;
+}
+
+.box p {
+  color: #ffffffb5;
+  line-height: 1.7;
+  font-size: 13px;
+  white-space: pre-line;
+}
+
+.box #modalClose {
+  position: absolute;
+  right: 10px;
+  top: 8px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 0;
+  background: #0006;
+  color: #fff;
+  font-size: 22px;
+  z-index: 2;
+}
+
+
+/* =========================================
+   ANIMATIONS
+   ========================================= */
+
+@keyframes float {
+  50% {
+    transform: translateY(-9px) rotate(2deg);
+  }
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.15;
+    transform: scale(0.7);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+@keyframes shoot {
+  0%,
+  75% {
+    opacity: 0;
+    transform: translate(0) rotate(-12deg);
+  }
+
+  80% {
+    opacity: 0.8;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(360px, 130px) rotate(-12deg);
+  }
+}
+
+@keyframes ambient {
+  to {
+    transform: scale(1.07);
+    opacity: 0.65;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.2) rotate(-30deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+/* =========================================
+   CAP
+   ========================================= */
+
+.cap-wrap {
+  width: 150px;
+  height: 120px;
+  margin: 0 auto 20px;
+  position: relative;
+  z-index: 10;
+}
+
+.cap {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.cap-top {
+  fill: #11112d;
+  stroke: #ffc21a;
+  stroke-width: 2;
+}
+
+.cap-base {
+  fill: #08081c;
+  stroke: #ffc21a;
+  stroke-width: 2;
+}
+
+.tassel-line {
+  fill: none;
+  stroke: #ffc21a;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.tassel-dot {
+  fill: #ffc21a;
+}
+
+.cap-float {
+  animation: capFloat 4s ease-in-out infinite;
+}
+
+@keyframes capFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+
+  50% {
+    transform: translateY(-8px) rotate(1deg);
+  }
+}
+
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 650px) {
+
+  .screen {
+    padding: 20px 16px;
+  }
+
+  .content {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .photos {
+    width: 100%;
+    height: 290px;
+  }
+
+  .photo {
+    width: 180px;
+  }
+
+  .a {
+    left: 0;
+  }
+
+  .b {
+    left: 27%;
+  }
+
+  .c {
+    right: 0;
+  }
+
+  .works,
+  .files {
+    grid-template-columns: 1fr;
+    max-width: 330px;
+  }
+
+  .works button {
+    display: grid;
+    grid-template-columns: 95px 1fr;
+    align-items: center;
+  }
+
+  .works img {
+    height: 95px;
+  }
+
+  .files button {
+    min-height: 80px;
+  }
+
+  .timeline {
+    gap: 0;
+  }
+
+  .point {
+    padding: 10px 12px;
+  }
+
+
+  /* ===============================
+     LAST MESSAGE - MOBILE
+     =============================== */
+
+  .content article {
+    width: 100%;
+    max-width: 440px;
+    margin: 18px auto;
+    padding: 22px 18px;
+  }
+
+  .content article > b {
+    font-size: 19px;
+  }
+
+  .content article p {
+    font-size: 12px;
+    line-height: 1.7;
+  }
+}
+
+
+/* =========================================
+   SMALL PHONE
+   ========================================= */
+
+@media (max-width: 480px) {
+
+  .screen {
+    padding: 18px 14px;
+  }
+
+  .content {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .content h2 {
+    font-size: clamp(38px, 12vw, 55px);
+  }
+
+  .content > p {
+    font-size: 12px;
+  }
+
+
+  /* Card pesan terakhir */
+
+  .content article {
+    width: 100%;
+    max-width: 100%;
+    margin: 18px auto;
+    padding: 22px 16px;
+  }
+
+  .content article > b {
+    font-size: 18px;
+  }
+
+  .content article p {
+    font-size: 11.5px;
+    line-height: 1.65;
+  }
+
+  .content article strong {
+    font-size: 16px;
+  }
+
+  .content #restart {
+    margin-top: 4px;
+  }
+
+
+  /* Foto memory */
+
+  .photos {
+    width: 100%;
+    height: 260px;
+  }
+
+  .photo {
+    width: 145px;
+    padding: 6px 6px 20px;
+  }
+
+  .a {
+    left: 0;
+    top: 35px;
+  }
+
+  .b {
+    left: 50%;
+    transform: translateX(-50%) rotate(4deg);
+    top: 5px;
+    z-index: 2;
+  }
+
+  .c {
+    right: 0;
+    top: 35px;
+  }
+
+  .photo:active {
+    transform: scale(1.05);
+    z-index: 20;
+  }
+}
+
+
+/* =========================================
+   VERY SMALL PHONE
+   ========================================= */
+
+@media (max-width: 360px) {
+
+  .photos {
+    height: 220px;
+  }
+
+  .photo {
+    width: 120px;
+    padding: 5px 5px 17px;
+  }
+
+  .a {
+    left: 0;
+    top: 30px;
+  }
+
+  .b {
+    top: 0;
+  }
+
+  .c {
+    right: 0;
+    top: 30px;
+  }
+
+  .content article {
+    padding: 20px 14px;
+  }
+
+  .content article > b {
+    font-size: 17px;
+  }
+
+  .content article p {
+    font-size: 11px;
+  }
+}
